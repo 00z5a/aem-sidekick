@@ -38,6 +38,7 @@ import { fetchLanguageDict, getLanguage, i18n } from '../../app/utils/i18n.js';
 import { style } from './json.css.js';
 import { spectrum2 } from '../../app/spectrum-2.css.js';
 import sampleRUM from '../../utils/rum.js';
+import { parseList } from '../../utils/list.js';
 import { getConfig } from '../../config.js';
 
 /**
@@ -447,10 +448,10 @@ export class JSONView extends LitElement {
         // Text
         valueContainer.textContent = value;
       }
-    } else if (!Array.isArray(value) && value.startsWith('[') && value.endsWith(']')) {
+    } else if (!Array.isArray(value) && parseList(value)) {
       valueContainer.classList.add('list');
       const list = valueContainer.appendChild(document.createElement('ul'));
-      JSON.parse(value).forEach((v) => {
+      parseList(value).forEach((v) => {
         const item = list.appendChild(document.createElement('li'));
         item.textContent = v;
       });
